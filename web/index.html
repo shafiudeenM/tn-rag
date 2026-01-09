@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TNPSC Textbook Assistant - AI-Powered Q&A with Citations</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <div class="logo-text">
+                    <h1>TNPSC Textbook Assistant</h1>
+                    <p>AI-Powered Q&A with Page Citations</p>
+                </div>
+            </div>
+            <div class="book-selector">
+                <label>📖 Current Book:</label>
+                <select id="bookSelect">
+                    <option value="class6-ss">Class 6 - Social Science</option>
+                    <option value="class10-history" disabled>Class 10 - History (Coming Soon)</option>
+                    <option value="class12-polity" disabled>Class 12 - Polity (Coming Soon)</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Info Banner -->
+            <div class="info-banner">
+                <div class="info-icon">ℹ️</div>
+                <div class="info-text">
+                    <strong>How it works:</strong> Ask any question about the textbook.
+                    The AI will answer using ONLY the book content and cite the exact page number.
+                </div>
+            </div>
+
+            <!-- Question Input -->
+            <div class="question-section">
+                <h2>Ask a Question</h2>
+                <div class="input-container">
+                    <textarea id="questionInput" placeholder="e.g., What is history? What are the sources of history?"
+                        rows="3"></textarea>
+                    <button id="askButton" class="btn-primary">
+                        <span class="btn-icon">🔍</span>
+                        Ask Question
+                    </button>
+                </div>
+
+                <!-- Sample Questions -->
+                <div class="sample-questions">
+                    <p class="sample-label">Try these:</p>
+                    <div class="sample-chips">
+                        <button class="chip" data-question="What is a satellite?">What is a satellite?</button>
+                        <button class="chip" data-question="What is a meteor?">What is a meteor?</button>
+                        <button class="chip" data-question="What are shooting stars?">What are shooting stars?</button>
+                        <button class="chip" data-question="What is history?">What is history?</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Answer Section -->
+            <div id="answerSection" class="answer-section" style="display: none;">
+                <h2>Answer</h2>
+                <div class="answer-card">
+                    <div class="answer-header">
+                        <span class="answer-icon">💡</span>
+                        <span id="answerQuestion" class="answer-question"></span>
+                    </div>
+                    <div id="answerText" class="answer-text"></div>
+                    <div class="answer-footer">
+                        <div class="citation">
+                            <span class="citation-icon">📌</span>
+                            <span class="citation-label">Source Pages:</span>
+                            <span id="citationPages" class="citation-pages"></span>
+                        </div>
+                        <div class="trust-badge">
+                            <span class="badge-icon">✓</span>
+                            <span>Verified from Textbook</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state" style="display: none;">
+                <div class="spinner"></div>
+                <p>Searching textbook and generating answer...</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About</h3>
+                    <p>This is a proof-of-concept for a TNPSC exam preparation tool that provides trustworthy,
+                        citation-backed answers from official textbooks.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Features</h3>
+                    <ul>
+                        <li>✓ Page-level citations</li>
+                        <li>✓ No hallucinations</li>
+                        <li>✓ Textbook-grounded answers</li>
+                        <li>✓ Tamil & English support</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Status</h3>
+                    <div class="status-badge"
+                        style="background: rgba(16, 185, 129, 0.1); color: #10b981; border-color: rgba(16, 185, 129, 0.3);">
+                        🟢 Live Beta</div>
+                    <p class="status-text">Connected to live backend & vector DB</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
